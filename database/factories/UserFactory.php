@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -33,7 +34,41 @@ class UserFactory extends Factory
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+            'role' => Role::FRONT_DESK,
+            'active' => true,
+            'must_change_password' => false,
         ];
+    }
+
+    /** An admin with two-step login already set up (required for admins). */
+    public function admin(): static
+    {
+        return $this->state(fn () => ['role' => Role::ADMIN])->withTwoFactor();
+    }
+
+    public function vet(): static
+    {
+        return $this->state(fn () => ['role' => Role::VET]);
+    }
+
+    public function frontDesk(): static
+    {
+        return $this->state(fn () => ['role' => Role::FRONT_DESK]);
+    }
+
+    public function owner(): static
+    {
+        return $this->state(fn () => ['role' => Role::OWNER]);
+    }
+
+    public function role(Role $role): static
+    {
+        return $role === Role::ADMIN ? $this->admin() : $this->state(fn () => ['role' => $role]);
+    }
+
+    public function inactive(): static
+    {
+        return $this->state(fn () => ['active' => false]);
     }
 
     /**

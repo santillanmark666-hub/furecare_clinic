@@ -2,24 +2,36 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
+/**
+ * Development seed data. Everything here is FAKE (SPEC 7.2): never real names,
+ * numbers or addresses. Refuses to run in production.
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (app()->isProduction()) {
+            throw new RuntimeException('Seeders contain fake demo data and must not run in production.');
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            ClinicSeeder::class,
+            StaffSeeder::class,
+            ServiceTypeSeeder::class,
+            LabTemplateSeeder::class,
+            VaccineProductSeeder::class,
+            DemoOwnerSeeder::class,
+            DemoAppointmentSeeder::class,
+            DemoMedicalSeeder::class,
+            DemoCareSeeder::class,
+            DemoInventorySeeder::class,
+            DemoBillingSeeder::class,
+            DemoPortalSeeder::class,
+            DemoBranchSeeder::class,
+            DemoAnnouncementSeeder::class,
         ]);
     }
 }

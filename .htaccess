@@ -1,0 +1,5 @@
+# Safety net: nothing in the project root may ever be served by Apache
+# (it holds .env with the database password and the app key, plus all source code).
+# The app is served from the public/ folder through the Alias in
+# C:\xampp\apache\conf\extra\httpd-furcare.conf, which bypasses this folder entirely.
+Require all denied

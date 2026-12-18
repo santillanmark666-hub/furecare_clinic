@@ -24,6 +24,9 @@ class ResetUserPassword implements ResetsUserPasswords
 
         $user->forceFill([
             'password' => $input['password'],
+            'must_change_password' => false,
+            'failed_login_count' => 0,
+            'locked_until' => null,
         ])->save();
     }
 }

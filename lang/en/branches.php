@@ -1,0 +1,31 @@
+<?php
+
+/* Multi-branch (SPEC 6.11). */
+return [
+    'nav' => 'Branches',
+    'title' => 'Branches',
+    'intro' => 'Owners, pets and medical history are shared by every branch. Schedules, stock, invoices, SMS budget and settings belong to each branch.',
+    'working_in' => 'Working in',
+    'switched' => 'You are now working in :branch.',
+    'name' => 'Branch name',
+    'address' => 'Address',
+    'phone' => 'Phone',
+    'email' => 'Email',
+    'add' => 'Add a branch',
+    'save' => 'Save',
+    'saved' => 'Branch saved.',
+    'active' => 'Open',
+    'closed' => 'Closed',
+    'switch_off' => 'Close branch',
+    'switch_on' => 'Reopen branch',
+    'last_active' => 'At least one branch must stay open.',
+    'staff_title' => 'Who works where',
+    'staff_note' => 'Tick the branches each person can work in. Everyone needs at least one.',
+    'staff_saved' => 'Staff branches saved.',
+    'staff_col' => 'Staff',
+    'main_short' => 'Main branch',
+    'staff_hint' => 'Hover over a branch name to see it in full.',
+    'role_groups' => ['ADMIN' => 'Admins', 'VET' => 'Veterinarians', 'FRONT_DESK' => 'Front desk'],
+    'need_one' => 'Pick at least one branch for :name.',
+    'edit' => 'Edit',
+];

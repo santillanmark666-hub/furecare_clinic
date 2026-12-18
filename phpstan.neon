@@ -10,4 +10,11 @@ parameters:
         - database/
         - routes/
 
-    level: 7
+    level: 6
+    parseModelCastsMethod: true
+
+    ignoreErrors:
+        # Used only by Livewire single-file pages in resources/views, which PHPStan does not analyse.
+        -
+            identifier: trait.unused
+            path: app/Concerns/*

@@ -59,9 +59,10 @@ new #[Title('Security settings')] class extends Component {
             throw $e;
         }
 
-        Auth::user()->update([
+        Auth::user()->forceFill([
             'password' => $validated['password'],
-        ]);
+            'must_change_password' => false,
+        ])->save();
 
         $this->reset('current_password', 'password', 'password_confirmation');
 
@@ -83,6 +84,9 @@ new #[Title('Security settings')] class extends Component {
      */
     public function disable(DisableTwoFactorAuthentication $disableTwoFactorAuthentication): void
     {
+        // Two-step login is required for ADMIN accounts (SPEC 2).
+        abort_if(auth()->user()->isAdmin(), 403, __('vet.auth.admin_two_factor_required'));
+
         $disableTwoFactorAuthentication(auth()->user());
 
         $this->twoFactorEnabled = false;
@@ -93,6 +97,10 @@ new #[Title('Security settings')] class extends Component {
     @include('partials.settings-heading')
 
     <flux:heading level="2" class="sr-only">{{ __('Security settings') }}</flux:heading>
+
+    @if (session('status'))
+        <flux:callout variant="warning" icon="shield-exclamation" class="mb-6" :heading="session('status')" />
+    @endif
 
     <x-pages::settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
         <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6">
@@ -142,6 +150,7 @@ new #[Title('Security settings')] class extends Component {
                                 {{ __('You will be prompted for a secure, random pin during login, which you can retrieve from the TOTP-supported application on your phone.') }}
                             </flux:text>
 
+                            @unless (auth()->user()->isAdmin())
                             <div class="flex justify-start">
                                 <flux:button
                                     variant="danger"
@@ -150,6 +159,7 @@ new #[Title('Security settings')] class extends Component {
                                     {{ __('Disable 2FA') }}
                                 </flux:button>
                             </div>
+                            @endunless
 
                             <livewire:pages::settings.two-factor.recovery-codes :$requiresConfirmation />
                         </div>

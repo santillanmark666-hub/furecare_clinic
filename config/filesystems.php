@@ -33,8 +33,28 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            'serve' => false,
             'throw' => false,
+            'report' => false,
+        ],
+
+        // Clinic files (PDFs, X-rays). Outside public/, never served directly,
+        // contents encrypted by the app (App\Services\Files\FileVault).
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/vault'),
+            'serve' => false,
+            'visibility' => 'private',
+            'throw' => true,
+            'report' => false,
+        ],
+
+        // Local backup target for development. Production uses a clinic-owned bucket.
+        'backups' => [
+            'driver' => 'local',
+            'root' => storage_path('app/backups'),
+            'serve' => false,
+            'throw' => true,
             'report' => false,
         ],
 
